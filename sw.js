@@ -1,0 +1,176 @@
+/**
+ * ── The service worker ─────────────────────────────────────────────────
+ *
+ * This is the file that decides whether the app exists when there is no
+ * network — and, less obviously, whether it *resumes*.
+ *
+ * Installed to an iPhone home screen, the app is a web page, and iOS
+ * discards web pages whenever it wants the memory. Switching to
+ * another app for a while is usually enough. When it is discarded, the
+ * next tap on the icon is not a resume at all: it is a cold start, and
+ * a cold start has to fetch everything again. The bundle is seven
+ * megabytes. On a weak signal that measured 39 seconds with nothing on
+ * screen, and offline it simply never loaded. Quitting and reopening
+ * sometimes felt better only because it sometimes caught the HTTP
+ * cache.
+ *
+ * So: every file the app is built from is written into a cache when the
+ * worker installs, and afterwards served from that cache without
+ * asking the network. A cold start then costs a disk read. The network
+ * is consulted only to find out whether a *new* build exists, and only
+ * for the one small file that would say so.
+ *
+ * ["/_expo/static/js/web/AppEntry-3618b2bf5203307fa09772670bdabdfd.js","/apple-touch-icon.png","/assets/vendor/@expo-google-fonts/amiri-quran/400Regular/AmiriQuran_400Regular.f294ac0b92a74fed1018c06af36af076.ttf","/assets/vendor/@expo-google-fonts/amiri/400Regular/Amiri_400Regular.5801fed976868a25cb76c6969c7d46bd.ttf","/assets/vendor/@expo-google-fonts/amiri/700Bold/Amiri_700Bold.4e6fcae427f9ae65c36f6a77f7f370e5.ttf","/assets/vendor/@expo-google-fonts/inter/400Regular/Inter_400Regular.51b6ad87261f18b6433ec52871ddfabc.ttf","/assets/vendor/@expo-google-fonts/inter/500Medium/Inter_500Medium.137ab18bace28dd0bd83eb3b8ed2bc54.ttf","/assets/vendor/@expo-google-fonts/inter/600SemiBold/Inter_600SemiBold.a5f35888d2da465de352e0dcfaf33324.ttf","/assets/vendor/@expo-google-fonts/inter/700Bold/Inter_700Bold.6e237de4f1f413afa2fcc45c77ac343a.ttf","/assets/vendor/@expo-google-fonts/reem-kufi/400Regular/ReemKufi_400Regular.fe99d556b7aa6bab4ee9306f079c73a9.ttf","/assets/vendor/@expo-google-fonts/reem-kufi/700Bold/ReemKufi_700Bold.ec12c26ca4166343844884ec893d69cf.ttf","/assets/vendor/@react-navigation/elements/lib/module/assets/back-icon-mask.0a328cd9c1afd0afe8e3b1ec5165b1b4.png","/assets/vendor/@react-navigation/elements/lib/module/assets/back-icon.35ba0eaec5a4f5ed12ca16fabeae451d.png","/assets/vendor/@react-navigation/elements/lib/module/assets/clear-icon.c94f6478e7ae0cdd9f15de1fcb9e5e55.png","/assets/vendor/@react-navigation/elements/lib/module/assets/clear-icon.c94f6478e7ae0cdd9f15de1fcb9e5e55@2x.png","/assets/vendor/@react-navigation/elements/lib/module/assets/clear-icon.c94f6478e7ae0cdd9f15de1fcb9e5e55@3x.png","/assets/vendor/@react-navigation/elements/lib/module/assets/clear-icon.c94f6478e7ae0cdd9f15de1fcb9e5e55@4x.png","/assets/vendor/@react-navigation/elements/lib/module/assets/close-icon.808e1b1b9b53114ec2838071a7e6daa7.png","/assets/vendor/@react-navigation/elements/lib/module/assets/close-icon.808e1b1b9b53114ec2838071a7e6daa7@2x.png","/assets/vendor/@react-navigation/elements/lib/module/assets/close-icon.808e1b1b9b53114ec2838071a7e6daa7@3x.png","/assets/vendor/@react-navigation/elements/lib/module/assets/close-icon.808e1b1b9b53114ec2838071a7e6daa7@4x.png","/assets/vendor/@react-navigation/elements/lib/module/assets/search-icon.286d67d3f74808a60a78d3ebf1a5fb57.png","/favicon.ico","/icon-192.png","/icon-512-maskable.png","/icon-512.png","/index.html","/manifest.json"] is replaced at build time with the real file list,
+ * because the bundle's name contains a content hash that nobody can
+ * know in advance. c962d1aaa318 likewise: it changes whenever the files
+ * do, which is what makes the old cache collectable.
+ */
+
+const VERSION = 'c962d1aaa318';
+const CACHE = `noor-${VERSION}`;
+const PRECACHE = ["/_expo/static/js/web/AppEntry-3618b2bf5203307fa09772670bdabdfd.js","/apple-touch-icon.png","/assets/vendor/@expo-google-fonts/amiri-quran/400Regular/AmiriQuran_400Regular.f294ac0b92a74fed1018c06af36af076.ttf","/assets/vendor/@expo-google-fonts/amiri/400Regular/Amiri_400Regular.5801fed976868a25cb76c6969c7d46bd.ttf","/assets/vendor/@expo-google-fonts/amiri/700Bold/Amiri_700Bold.4e6fcae427f9ae65c36f6a77f7f370e5.ttf","/assets/vendor/@expo-google-fonts/inter/400Regular/Inter_400Regular.51b6ad87261f18b6433ec52871ddfabc.ttf","/assets/vendor/@expo-google-fonts/inter/500Medium/Inter_500Medium.137ab18bace28dd0bd83eb3b8ed2bc54.ttf","/assets/vendor/@expo-google-fonts/inter/600SemiBold/Inter_600SemiBold.a5f35888d2da465de352e0dcfaf33324.ttf","/assets/vendor/@expo-google-fonts/inter/700Bold/Inter_700Bold.6e237de4f1f413afa2fcc45c77ac343a.ttf","/assets/vendor/@expo-google-fonts/reem-kufi/400Regular/ReemKufi_400Regular.fe99d556b7aa6bab4ee9306f079c73a9.ttf","/assets/vendor/@expo-google-fonts/reem-kufi/700Bold/ReemKufi_700Bold.ec12c26ca4166343844884ec893d69cf.ttf","/assets/vendor/@react-navigation/elements/lib/module/assets/back-icon-mask.0a328cd9c1afd0afe8e3b1ec5165b1b4.png","/assets/vendor/@react-navigation/elements/lib/module/assets/back-icon.35ba0eaec5a4f5ed12ca16fabeae451d.png","/assets/vendor/@react-navigation/elements/lib/module/assets/clear-icon.c94f6478e7ae0cdd9f15de1fcb9e5e55.png","/assets/vendor/@react-navigation/elements/lib/module/assets/clear-icon.c94f6478e7ae0cdd9f15de1fcb9e5e55@2x.png","/assets/vendor/@react-navigation/elements/lib/module/assets/clear-icon.c94f6478e7ae0cdd9f15de1fcb9e5e55@3x.png","/assets/vendor/@react-navigation/elements/lib/module/assets/clear-icon.c94f6478e7ae0cdd9f15de1fcb9e5e55@4x.png","/assets/vendor/@react-navigation/elements/lib/module/assets/close-icon.808e1b1b9b53114ec2838071a7e6daa7.png","/assets/vendor/@react-navigation/elements/lib/module/assets/close-icon.808e1b1b9b53114ec2838071a7e6daa7@2x.png","/assets/vendor/@react-navigation/elements/lib/module/assets/close-icon.808e1b1b9b53114ec2838071a7e6daa7@3x.png","/assets/vendor/@react-navigation/elements/lib/module/assets/close-icon.808e1b1b9b53114ec2838071a7e6daa7@4x.png","/assets/vendor/@react-navigation/elements/lib/module/assets/search-icon.286d67d3f74808a60a78d3ebf1a5fb57.png","/favicon.ico","/icon-192.png","/icon-512-maskable.png","/icon-512.png","/index.html","/manifest.json"];
+
+self.addEventListener('install', (event) => {
+  event.waitUntil(
+    (async () => {
+      const cache = await caches.open(CACHE);
+      // One at a time rather than cache.addAll, which rejects the whole
+      // install if any single file 404s. A missing icon should not be
+      // the reason the app has no offline mode.
+      await Promise.all(
+        PRECACHE.map(async (url) => {
+          try {
+            const res = await fetch(url, { cache: 'reload' });
+            // A redirected response is never stored: see the note in
+            // the navigate handler for what that costs.
+            if (res.ok && !res.redirected) await cache.put(url, res);
+          } catch (e) {
+            /* carry on; the fetch handler will fill this in later */
+          }
+        }),
+      );
+      // Take over immediately. The alternative is a user sitting on an
+      // old build with no idea why, through however many launches it
+      // takes for every tab to close.
+      await self.skipWaiting();
+    })(),
+  );
+});
+
+self.addEventListener('activate', (event) => {
+  event.waitUntil(
+    (async () => {
+      const keys = await caches.keys();
+      await Promise.all(keys.filter((k) => k !== CACHE && k.startsWith('noor-')).map((k) => caches.delete(k)));
+      await self.clients.claim();
+    })(),
+  );
+});
+
+/** Static build output: the name carries a hash, so it can never go stale. */
+function isImmutable(url) {
+  return (
+    url.pathname.startsWith('/_expo/') ||
+    url.pathname.startsWith('/assets/') ||
+    /\.(?:ttf|otf|woff2?|png|jpg|jpeg|svg|ico|webp)$/.test(url.pathname)
+  );
+}
+
+self.addEventListener('fetch', (event) => {
+  const req = event.request;
+  if (req.method !== 'GET') return;
+
+  const url = new URL(req.url);
+
+  // Another origin: recitation audio, tafsir, the mosque map. Those are
+  // the genuinely online parts of the app, and they are left alone —
+  // caching someone else's megabytes without being asked is not this
+  // worker's business.
+  if (url.origin !== self.location.origin) return;
+
+  // A navigation. Serve the app shell from the cache so that opening
+  // the icon never waits on a network, then refresh it in the
+  // background so the next launch has the newest build.
+  if (req.mode === 'navigate') {
+    event.respondWith(
+      (async () => {
+        const cache = await caches.open(CACHE);
+        const cached = await cache.match('/index.html');
+
+        // Rebuilt rather than returned as-is, and this is not
+        // defensive tidiness — it is the difference between the app
+        // opening and a blank ERR_FAILED. A navigation may not be
+        // answered with a response that followed a redirect, and the
+        // host redirects "/" to "/index.html", so the shell that was
+        // cached under "/" arrived flagged as redirected and poisoned
+        // every launch after the worker took over. Copying the body
+        // into a fresh Response drops the flag.
+        const shell = cached
+          ? new Response(await cached.clone().arrayBuffer(), {
+              status: 200,
+              headers: { 'Content-Type': 'text/html; charset=utf-8' },
+            })
+          : null;
+
+        // The newest shell is fetched in the background so a deploy is
+        // picked up on the next launch, but nothing waits for it.
+        const refresh = fetch('/index.html', { cache: 'reload' })
+          .then((res) => {
+            if (res.ok && !res.redirected) cache.put('/index.html', res.clone());
+          })
+          .catch(() => {});
+        if (shell) {
+          event.waitUntil(refresh);
+          return shell;
+        }
+
+        try {
+          const res = await fetch(req);
+          if (res.ok && !res.redirected) cache.put('/index.html', res.clone());
+          return res;
+        } catch (e) {
+          return new Response(
+            '<!doctype html><meta charset="utf-8"><title>Mithqal</title>' +
+              '<body style="background:#150F22"></body>',
+            { status: 503, headers: { 'Content-Type': 'text/html; charset=utf-8' } },
+          );
+        }
+      })(),
+    );
+    return;
+  }
+
+  if (isImmutable(url)) {
+    event.respondWith(
+      (async () => {
+        const cache = await caches.open(CACHE);
+        const cached = await cache.match(req);
+        if (cached) return cached;
+        try {
+          const res = await fetch(req);
+          if (res.ok) cache.put(req, res.clone());
+          return res;
+        } catch (e) {
+          return new Response('', { status: 504 });
+        }
+      })(),
+    );
+    return;
+  }
+
+  // Everything else on this origin: try the network, fall back to
+  // whatever was cached.
+  event.respondWith(
+    (async () => {
+      const cache = await caches.open(CACHE);
+      try {
+        const res = await fetch(req);
+        if (res.ok) cache.put(req, res.clone());
+        return res;
+      } catch (e) {
+        const cached = await cache.match(req);
+        return cached || new Response('', { status: 504 });
+      }
+    })(),
+  );
+});

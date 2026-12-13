@@ -29,20 +29,21 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Mithqal" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="theme-color" content="#150F22" />
+  <meta name="theme-color" content="#0E0D0B" />
   <style>
     @font-face{font-family:'Inter_400Regular';src:url('/assets/vendor/@expo-google-fonts/amiri/400Regular/Amiri_400Regular.5801fed976868a25cb76c6969c7d46bd.ttf') format('truetype');font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF;}
     @font-face{font-family:'Inter_500Medium';src:url('/assets/vendor/@expo-google-fonts/amiri/400Regular/Amiri_400Regular.5801fed976868a25cb76c6969c7d46bd.ttf') format('truetype');font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF;}
     @font-face{font-family:'Inter_600SemiBold';src:url('/assets/vendor/@expo-google-fonts/amiri/400Regular/Amiri_400Regular.5801fed976868a25cb76c6969c7d46bd.ttf') format('truetype');font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF;}
     @font-face{font-family:'Inter_700Bold';src:url('/assets/vendor/@expo-google-fonts/amiri/400Regular/Amiri_400Regular.5801fed976868a25cb76c6969c7d46bd.ttf') format('truetype');font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF;}
-    @font-face{font-family:'ReemKufi_400Regular';src:url('/assets/vendor/@expo-google-fonts/amiri/400Regular/Amiri_400Regular.5801fed976868a25cb76c6969c7d46bd.ttf') format('truetype');font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF;}
-    @font-face{font-family:'ReemKufi_700Bold';src:url('/assets/vendor/@expo-google-fonts/amiri/400Regular/Amiri_400Regular.5801fed976868a25cb76c6969c7d46bd.ttf') format('truetype');font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF;}
+    @font-face{font-family:'Fraunces_600SemiBold';src:url('/assets/vendor/@expo-google-fonts/amiri/400Regular/Amiri_400Regular.5801fed976868a25cb76c6969c7d46bd.ttf') format('truetype');font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF;}
+    @font-face{font-family:'Fraunces_700Bold';src:url('/assets/vendor/@expo-google-fonts/amiri/400Regular/Amiri_400Regular.5801fed976868a25cb76c6969c7d46bd.ttf') format('truetype');font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF;}
+    @font-face{font-family:'DMMono_500Medium';src:url('/assets/vendor/@expo-google-fonts/amiri/400Regular/Amiri_400Regular.5801fed976868a25cb76c6969c7d46bd.ttf') format('truetype');font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF;}
     html, body {
-      background-color: #150F22;
+      background-color: #0E0D0B;
       height: 100%;
     }
     #root {
-      background-color: #150F22;
+      background-color: #0E0D0B;
       /* `height: 100%` was the bug behind the strip of empty background
          under the tab bar. In an installed PWA iOS resolves it against
          a layout viewport that stops above the home indicator, so the
@@ -88,6 +89,7 @@
       user-select: text;
     }
   </style>
+<script>(function(){try{var s=JSON.parse(localStorage.getItem('@noor/settings')||'{}');var m={"midnight": "#0E0D0B", "sakina": "#0B1416", "rawdah": "#141009", "warq": "#F5F0E6"};var c=m[s.theme]||m.midnight;var st=document.createElement('style');st.textContent='html,body,#root{background-color:'+c+'}';document.head.appendChild(st);var t=document.querySelector('meta[name="theme-color"]');if(t)t.setAttribute('content',c);if(s.language==='ar'){document.documentElement.dir='rtl';document.documentElement.lang='ar';}}catch(e){}})();</script>
 </head>
 
   <body>
@@ -97,7 +99,7 @@
     </noscript>
     <!-- The root element for your Expo app. -->
     <div id="root"></div>
-  <script src="/_expo/static/js/web/AppEntry-f4c6169ba974bfbbf401c328cf0dfb83.js" defer></script>
+  <script src="/_expo/static/js/web/AppEntry-5432f6a3cb2577d0641e9378dcae2c54.js" defer></script>
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', function () {

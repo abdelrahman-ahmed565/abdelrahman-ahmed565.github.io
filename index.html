@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover, shrink-to-fit=no" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
     <title>Mithqal</title>
     <!-- The `react-native-web` recommended style reset: https://necolas.github.io/react-native-web/docs/setup/#root-element -->
     <style id="expo-reset">
@@ -23,74 +23,7 @@
         flex: 1;
       }
     </style>
-  <link rel="icon" href="/favicon.ico" />  <link rel="manifest" href="/manifest.json" />
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="Mithqal" />
-  <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="theme-color" content="#0E0D0B" />
-  <style>
-    @font-face{font-family:'Inter_400Regular';src:url('/assets/vendor/@expo-google-fonts/amiri/400Regular/Amiri_400Regular.5801fed976868a25cb76c6969c7d46bd.ttf') format('truetype');font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF;}
-    @font-face{font-family:'Inter_500Medium';src:url('/assets/vendor/@expo-google-fonts/amiri/400Regular/Amiri_400Regular.5801fed976868a25cb76c6969c7d46bd.ttf') format('truetype');font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF;}
-    @font-face{font-family:'Inter_600SemiBold';src:url('/assets/vendor/@expo-google-fonts/amiri/400Regular/Amiri_400Regular.5801fed976868a25cb76c6969c7d46bd.ttf') format('truetype');font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF;}
-    @font-face{font-family:'Inter_700Bold';src:url('/assets/vendor/@expo-google-fonts/amiri/400Regular/Amiri_400Regular.5801fed976868a25cb76c6969c7d46bd.ttf') format('truetype');font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF;}
-    @font-face{font-family:'Fraunces_600SemiBold';src:url('/assets/vendor/@expo-google-fonts/amiri/400Regular/Amiri_400Regular.5801fed976868a25cb76c6969c7d46bd.ttf') format('truetype');font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF;}
-    @font-face{font-family:'Fraunces_700Bold';src:url('/assets/vendor/@expo-google-fonts/amiri/400Regular/Amiri_400Regular.5801fed976868a25cb76c6969c7d46bd.ttf') format('truetype');font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF;}
-    @font-face{font-family:'DMMono_500Medium';src:url('/assets/vendor/@expo-google-fonts/amiri/400Regular/Amiri_400Regular.5801fed976868a25cb76c6969c7d46bd.ttf') format('truetype');font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF;}
-    html, body {
-      background-color: #0E0D0B;
-      height: 100%;
-    }
-    #root {
-      background-color: #0E0D0B;
-      /* `height: 100%` was the bug behind the strip of empty background
-         under the tab bar. In an installed PWA iOS resolves it against
-         a layout viewport that stops above the home indicator, so the
-         whole app sat about 34px short of the bottom of the screen and
-         the bar floated. Pinning the root to the visual viewport puts
-         it back on the glass; the bar's own safe-area padding then
-         lifts the labels clear of the indicator, which is the job that
-         padding was always meant to do. */
-      position: fixed;
-      inset: 0;
-      overflow: hidden;
-    }
-    body {
-      margin: 0;
-      /* Stop the whole page rubber-banding when a list hits its end —
-         inside a standalone PWA that bounce exposes a blank strip and
-         reads as the app coming loose from the screen. */
-      overscroll-behavior: none;
-      -webkit-text-size-adjust: 100%;
-    }
-    * {
-      /* No grey flash on tap, and no accidental text selection when
-         someone taps a prayer badge slightly too long. */
-      -webkit-tap-highlight-color: transparent;
-      -webkit-touch-callout: none;
-    }
-    /* Taps were landing perhaps two times in three. Mobile Safari waits
-       out a double-tap-to-zoom window before dispatching a tap, and a
-       finger that shifts a pixel inside a scroll view has its press
-       cancelled. `manipulation` drops the wait and the zoom gesture
-       with it, which is what made the chips feel broken. */
-    button, [role="button"], [role="tab"], [role="link"], a, input, textarea, select {
-      touch-action: manipulation;
-    }
-    input, textarea {
-      /* iOS Safari force-zooms the viewport on focus for any field under
-         16px and never zooms back out. Keeps the page from jumping. */
-      font-size: 16px !important;
-    }
-    /* Text still needs to be selectable where reading matters. */
-    p, span, h1, h2, h3, h4 {
-      -webkit-user-select: text;
-      user-select: text;
-    }
-  </style>
-<script>(function(){try{var s=JSON.parse(localStorage.getItem('@noor/settings')||'{}');var m={"midnight": "#0E0D0B", "sakina": "#0B1416", "rawdah": "#141009", "warq": "#F5F0E6"};var c=m[s.theme]||m.midnight;var st=document.createElement('style');st.textContent='html,body,#root{background-color:'+c+'}';document.head.appendChild(st);var t=document.querySelector('meta[name="theme-color"]');if(t)t.setAttribute('content',c);if(s.language==='ar'){document.documentElement.dir='rtl';document.documentElement.lang='ar';}}catch(e){}})();</script>
-</head>
+  <link rel="icon" href="/favicon.ico" /></head>
 
   <body>
     <!-- Use static rendering with Expo Router to support running without JavaScript. -->
@@ -99,13 +32,6 @@
     </noscript>
     <!-- The root element for your Expo app. -->
     <div id="root"></div>
-  <script src="/_expo/static/js/web/AppEntry-89372b7372883e471c0d5ce760892f40.js" defer></script>
-  <script>
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', function () {
-        navigator.serviceWorker.register('/sw.js').catch(function () {});
-      });
-    }
-  </script>
+  <script src="/_expo/static/js/web/AppEntry-fb243f2b998f01c1a1a94613b25608a2.js" defer></script>
 </body>
 </html>

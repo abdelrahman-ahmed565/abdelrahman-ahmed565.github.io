@@ -91,6 +91,12 @@ self.addEventListener('fetch', (event) => {
   // worker's business.
   if (url.origin !== self.location.origin) return;
 
+  // Other sites hosted on this same GitHub Pages address (the owner's
+  // portfolio lives at /portfolio/) are not part of the app. Without this
+  // line they would be answered with the app shell for anyone who has
+  // ever opened Mithqal on the web.
+  if (url.pathname === '/portfolio' || url.pathname.startsWith('/portfolio/')) return;
+
   // The privacy policy and the support page are documents in their own
   // right, not routes of the app. Left to the handler below, anyone who
   // had ever opened the app would be served the app shell at

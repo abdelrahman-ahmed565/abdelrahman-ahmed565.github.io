@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abdelrahman Ahmed – Portfolio</title>
+<meta name="claude:search" content="A personal portfolio website set inside a low-poly 1990s bedroom rendered in real-time 3D. Scrolling walks the camera from the CRT computer to a research corkboard, a bookshelf of projects, a window and a corded phone, while Windows 95 style windows hold the about, research, projects, startup, skills and contact sections. Retro pixelated look, like a late-90s PC game or desktop.">
+<meta property="og:title" content="Abdelrahman Ahmed – Portfolio">
+<meta property="og:description" content="CS at AUS · ML and IoT security research · founder of Thani. Walk through my 1990s bedroom in 3D.">
+<meta property="og:image" content="https://abdelrahman-ahmed565.github.io/portfolio/og.png">
+<meta property="og:url" content="https://abdelrahman-ahmed565.github.io/portfolio/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Abdelrahman Ahmed: computer science at AUS, machine learning and IoT security research, founder of Thani.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=VT323&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--night:#1b1326;--grey:#c3c3c3;--ink:#121212;--navy:#0a246a;--teal:#008080;--hot:#ff5fa2;--sun:#ffb347}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:56px}
+body{margin:0;background:var(--night);color:var(--ink);font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:VT323,ui-monospace,monospace;font-weight:400;line-height:1.05;margin:0 0 .4em}
+a{color:#0a2fa8}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#room{position:fixed;inset:0;width:100vw;height:100vh;display:block;image-rendering:pixelated;image-rendering:crisp-edges;z-index:0}
+.scan{position:fixed;inset:0;pointer-events:none;z-index:1;background:repeating-linear-gradient(0deg,rgba(0,0,0,.12) 0 1px,transparent 1px 3px);mix-blend-mode:multiply}
+.vig{position:fixed;inset:0;pointer-events:none;z-index:1;background:radial-gradient(ellipse at 60% 50%,transparent 55%,rgba(10,4,20,.55))}
+html.nogl #room{display:none}
+html.nogl body{background:linear-gradient(180deg,#2a1b4a 0%,#6b3a7a 38%,#ff7a59 62%,#2f6f73 62.2%,#1d4a4d 100%) fixed}
+.top{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;align-items:center;gap:6px;padding:5px 8px;background:var(--grey);border-bottom:2px solid #404040;box-shadow:inset 0 1px #fff}
+.start{display:flex;align-items:center;gap:6px;font:22px VT323,monospace;color:#000;text-decoration:none;padding:2px 10px;border:2px solid;border-color:#fff #404040 #404040 #fff;background:var(--grey);flex:none}
+.start b{display:inline-grid;grid-template-columns:7px 7px;gap:1px}
+.start b i{width:7px;height:7px}
+.nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.nav a{flex:none;font:20px VT323,monospace;color:#000;text-decoration:none;padding:3px 10px;min-height:36px;display:flex;align-items:center;border:2px solid transparent}
+.nav a:hover,.nav a.on{border-color:#404040 #fff #fff #404040;background:#b5b5b5}
+.nav a:focus-visible,.start:focus-visible,.btn:focus-visible{outline:2px dotted #000;outline-offset:2px}
+</style>
+<canvas id="room" aria-hidden="true"></canvas>
+<div class="scan" aria-hidden="true"></div><div class="vig" aria-hidden="true"></div>
+<header class="top">
+  <a class="start" href="#home" aria-label="Back to top"><b aria-hidden="true"><i style="background:#f25022"></i><i style="background:#7fba00"></i><i style="background:#00a4ef"></i><i style="background:#ffb900"></i></b>Abdelrahman</a>
+  <nav class="nav" aria-label="Sections">
+    <a href="#about">About</a><a href="#research">Research</a><a href="#projects">Projects</a><a href="#venture">Thani</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<style>
+main{position:relative;z-index:2}
+section{min-height:115vh;display:flex;align-items:center;padding:80px clamp(12px,5vw,72px) 40px}
+.win{width:min(560px,100%);background:var(--grey);border:2px solid;border-color:#fff #404040 #404040 #fff;box-shadow:inset -1px -1px #808080,inset 1px 1px #dfdfdf,8px 8px 0 rgba(0,0,0,.4)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:8px;background:linear-gradient(90deg,var(--navy),#3a6ea5);color:#fff;font:20px VT323,monospace;padding:2px 4px 2px 8px}
+.bar span{display:flex;gap:2px}
+.bar span i{width:18px;height:16px;background:var(--grey);border:1px solid;border-color:#fff #404040 #404040 #fff;color:#000;font:14px/13px VT323,monospace;text-align:center;font-style:normal}
+.pane{padding:20px 22px 22px}
+.pane h2{font-size:clamp(36px,6vw,50px)}
+.pane h3{font-size:28px;margin-top:4px}
+.pane p{margin:0 0 .8em}
+.meta{font:19px VT323,monospace;color:#333;margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0 0;padding:0;list-style:none}
+.chips li{font:17px VT323,monospace;padding:1px 8px;background:#fff;border:1px solid;border-color:#808080 #fff #fff #808080}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:4px 18px;font:22px VT323,monospace;color:#000;text-decoration:none;background:var(--grey);border:2px solid;border-color:#fff #404040 #404040 #fff;box-shadow:1px 1px #000}
+.btn:active{border-color:#404040 #fff #fff #404040}
+.btn.go{background:var(--sun)}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.hint{font:20px VT323,monospace;color:#fff;margin-top:14px;text-shadow:2px 2px #000}
+@media (max-width:900px){section{align-items:flex-end;min-height:100svh;padding-top:46svh}.pane{padding:16px}}
+</style>
+<main>
+<section id="home" data-cam="home">
+  <div class="win">
+    <div class="bar">abdelrahman.exe<span aria-hidden="true"><i>_</i><i>□</i><i>×</i></span></div>
+    <div class="pane">
+      <p class="meta">C:\&gt; whoami</p>
+      <h1 style="font-size:clamp(48px,9vw,76px)">Abdelrahman Ahmed</h1>
+      <p style="font-size:18px">Computer science student at the American University of Sharjah. I do machine learning research, IoT security research, and I build and ship products, including my own startup, <b>Thani</b>.</p>
+      <ul class="chips"><li>Computer vision</li><li>Transformers &amp; GNNs</li><li>Lightweight cryptography</li><li>Founder</li></ul>
+      <div class="row">
+        <a class="btn go" href="#projects">View projects</a>
+        <a class="btn" href="#research">Read research</a>
+        <a class="btn" href="#contact">Contact me</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about" data-cam="about">
+  <div class="win">
+    <div class="bar">readme.txt<span aria-hidden="true"><i>_</i><i>□</i><i>×</i></span></div>
+    <div class="pane">
+      <h2>Research by day, shipping by night</h2>
+      <p>I'm a CS undergraduate at AUS, graduating in 2027, and made the Dean's List in Spring 2026. Over the past year I've moved between two kinds of work and I enjoy both: the slow, careful kind, where you read papers and run ablations, and the fast kind, where you put something in front of real people this week.</p>
+      <p>Last summer that meant a research role in visual object tracking at the University of British Columbia. This year it means an IoT security paper at AUS, Raqib (an Arabic-first AI security project), an iOS app, websites for real businesses, and Thani, a licensed UAE marketplace I founded and run.</p>
+      <p class="meta" style="margin:0">Based in the UAE · Open to ML, research and software internships</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.job{border-top:2px groove #fff;padding-top:14px;margin-top:14px}
+.job:first-of-type{border:0;padding:0;margin:0}
+.job ul{margin:6px 0 0;padding-left:20px}
+.job li{margin-bottom:4px}
+</style>
+<section id="research" data-cam="research">
+  <div class="win">
+    <div class="bar">research_board.bmp<span aria-hidden="true"><i>_</i><i>□</i><i>×</i></span></div>
+    <div class="pane">
+      <h2>Research</h2>
+      <div class="job">
+        <h3>Graph-enhanced transformer tracking</h3>
+        <p class="meta">Research Assistant · University of British Columbia (Okanagan) · Jun – Aug 2026<br>LIVS lab, with Dr. Mohamed Shehata and Omar Abdelaziz</p>
+        <ul>
+          <li>Proposed and implemented a new technique in the lab's ongoing work on single-object visual tracking: a graph neural network branch that improves how information flows between the target template and the search region of a one-stream transformer tracker.</li>
+          <li>Explored optimal-transport attention (Sinkhorn, unbalanced and partial transport) to make token matching more robust.</li>
+        </ul>
+        <ul class="chips"><li>PyTorch</li><li>Transformers</li><li>GNNs</li><li>Optimal transport</li></ul>
+      </div>
+      <div class="job">
+        <h3>Adaptive lightweight cryptography for IoT</h3>
+        <p class="meta">Undergraduate Researcher · AUS · Sep 2025 – present<br>With Dr. Anastassia Gharib · lead author, paper in preparation</p>
+        <ul>
+          <li>Built a two-Raspberry-Pi node and gateway system that picks an ASCON encryption profile per message based on live conditions.</li>
+          <li>Designed a two-stage gateway scheduler (FIFO, then a priority heap with aging) and a continuous threat index derived from system telemetry.</li>
+          <li>Added LEACH-style cluster-head election across nodes, and evaluated energy cost and behaviour under connection-flood, replay and injection attacks.</li>
+        </ul>
+        <ul class="chips"><li>Python</li><li>ASCON</li><li>Raspberry Pi</li><li>UDP</li></ul>
+        <p style="margin:10px 0 0"><a href="https://github.com/abdelrahman-ahmed565/myAscon">See the code on GitHub →</a></p>
+      </div>
+      <div class="job">
+        <h3>Self-directed study, 2026</h3>
+        <p style="margin:0">Transformers and attention, Stanford CS224W (graph ML), Distill's GNN introduction, IBM Quantum Machine Learning, and MIT 6.S184 on flow matching and diffusion models.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.disks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:12px;margin-top:6px}
+.disk{background:#fff;border:2px solid;border-color:#808080 #fff #fff #808080;padding:0 12px 12px;position:relative}
+.disk::before{content:"";display:block;height:10px;margin:0 -12px 10px;background:var(--c)}
+.disk h3{font-size:26px;margin-bottom:2px}
+.disk p{font-size:15px;margin:0 0 6px}
+.disk .meta{font-size:17px;margin:0 0 6px}
+.disk a{font:18px VT323,monospace}
+.disk.wide{grid-column:1/-1}
+</style>
+<section id="projects" data-cam="projects">
+  <div class="win" style="width:min(640px,100%)">
+    <div class="bar">A:\projects<span aria-hidden="true"><i>_</i><i>□</i><i>×</i></span></div>
+    <div class="pane">
+      <h2>Projects</h2>
+      <div class="disks" id="disks"></div>
+    </div>
+  </div>
+</section>
+
+<section id="venture" data-cam="venture">
+  <div class="win">
+    <div class="bar">thani.now<span aria-hidden="true"><i>_</i><i>□</i><i>×</i></span></div>
+    <div class="pane">
+      <p class="meta">Founder · 2026 – present · Sharjah, UAE</p>
+      <h2>Thani</h2>
+      <p style="font-size:18px">A managed marketplace in the UAE for buying, selling and renting pre-loved items. Sellers list for free with 0% commission; Thani finds the buyer and handles pickup and delivery, and the buyer pays on delivery.</p>
+      <ul>
+        <li>Licensed as Thani Marketplace FZE at SRTI Park, Sharjah, and supported by Sheraa.</li>
+        <li>Built the bilingual English/Arabic platform and run product, operations, seller onboarding and marketing as a solo founder.</li>
+        <li>Produce the brand's short-form video for Instagram and TikTok myself. Featured in MENA Startup Digest.</li>
+      </ul>
+      <div class="row"><a class="btn go" href="https://thani.now">Visit thani.now</a></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:14px}
+.grid2 h3{font-size:24px;margin:0 0 4px}
+.lead li{margin-bottom:6px}
+</style>
+<section id="skills" data-cam="skills">
+  <div class="win" style="width:min(600px,100%)">
+    <div class="bar">control_panel<span aria-hidden="true"><i>_</i><i>□</i><i>×</i></span></div>
+    <div class="pane">
+      <h2>Skills &amp; leadership</h2>
+      <div class="grid2" id="skillgrid"></div>
+      <h3 style="margin-top:18px">Leadership</h3>
+      <ul class="lead" style="margin:0;padding-left:20px">
+        <li><b>AUS Blockchain Club</b>, co-founder, then VP and President (Jan – Aug 2026). Grew it to 15+ members in its first semester, ran 3 technical sessions and a build-a-cryptocurrency workshop for 20+ students.</li>
+        <li><b>AUS Cyber Security Club</b>, QA officer. Reviewed 10+ workshop materials and delivered 2 workshops.</li>
+        <li><b>Course grader</b>, Web Applications &amp; Development. Feedback on 60+ assignments.</li>
+      </ul>
+      <h3 style="margin-top:18px">Certifications</h3>
+      <p style="margin:0">IBM Quantum Machine Learning · CITI Responsible Conduct of Research · IBM AI Fundamentals · CCNA 200-301 prep (Simplilearn) · Cisco Linux Unhatched</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.foot{position:relative;z-index:2;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:6px 10px;background:var(--grey);border-top:2px solid #fff;font:19px VT323,monospace}
+.clock{padding:2px 10px;border:2px solid;border-color:#808080 #fff #fff #808080}
+.links{display:grid;gap:8px}
+.links a{display:flex;justify-content:space-between;gap:10px;align-items:center;min-height:48px;padding:6px 12px;background:#fff;border:2px solid;border-color:#808080 #fff #fff #808080;text-decoration:none;color:#000;font:22px VT323,monospace}
+.links a span{color:#555;font-size:18px;overflow-wrap:anywhere;text-align:end}
+</style>
+<section id="contact" data-cam="contact">
+  <div class="win">
+    <div class="bar">dial_up.exe<span aria-hidden="true"><i>_</i><i>□</i><i>×</i></span></div>
+    <div class="pane">
+      <h2>Leave a message after the beep</h2>
+      <p>I'm looking for ML, research and software internships, and I'm always happy to talk about tracking, IoT security or marketplaces. Email me or find me on LinkedIn.</p>
+      <div class="links">
+        <a href="mailto:abdelrahman38056@gmail.com">Email <span>abdelrahman38056@gmail.com</span></a>
+        <a href="https://www.linkedin.com/in/abdelrahman-abdou-aus/">LinkedIn <span>/in/abdelrahman-abdou-aus</span></a>
+        <a href="https://github.com/abdelrahman-ahmed565">GitHub <span>abdelrahman-ahmed565</span></a>
+        <a href="https://thani.now">Thani <span>thani.now</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="foot">
+  <span>© 2026 Abdelrahman Ahmed · a 1990s bedroom, rendered live in WebGL</span>
+  <span style="display:flex;gap:8px;align-items:center"><a href="#home" style="color:#000">Back to top ↑</a><span class="clock" id="clock">--:--</span></span>
+</footer>
+
+<script>
+{
+const projects=[
+  {c:"#34e0c4",t:"Raqib",w:1,m:"Arabic-first AI security · with Tala Abed",d:"A prompt-injection detector and benchmark for AI agents, built for Arabic. Existing detectors flag ordinary Arabic text far too often; Raqib normalizes Arabic obfuscation tricks such as tatweel and zero-width characters, and its demo runs the trained model fully in the browser, so nothing is sent anywhere."},
+  {c:"#ff5fa2",t:"Mithqal",m:"iOS app · React Native / Expo",d:"A Qur'an reading and prayer streak tracker with the full Arabic text and translation, offline audio, spoken dhikr reminders and streak celebrations. Now on version 1.0.2."},
+  {c:"#3a6ea5",t:"ITPS website",m:"Bilingual EN/AR company site",d:"Designed and shipped the site for a family IT business with branches in Saudi Arabia and Dubai, deployed on Cloudflare with tuned link previews.",u:"https://itps.ws",l:"itps.ws"},
+  {c:"#ffd700",t:"AUS QuickServe",m:"1st place of 12 teams",d:"Full-stack food ordering site for campus (HTML, CSS, JS, Java, MySQL). I led the backend and database."},
+  {c:"#00a4ef",t:"Offline summarizer",m:"Python CLI · local LLM",d:"Summarizes PDFs fully offline through Jan AI in under two minutes per document, so nothing leaves the machine.",u:"https://github.com/abdelrahman-ahmed565/Offline-AI",l:"code on GitHub"},
+  {c:"#7fba00",t:"Club Events Manager",m:"COE420 team project · 3 people",d:"A system for student clubs to manage budgets, set up events and talk to members, taken from requirements and feasibility through data-flow and object models.",u:"https://github.com/COE420-Team12-F26/ClubEventsManagementSystem",l:"repo on GitHub"},
+  {c:"#ffb347",t:"Producer–consumer",m:"C · POSIX threads",d:"A multithreaded bounded buffer synchronized with semaphores and a mutex, no busy-waiting, plus urgent-first priority and throughput and latency metrics.",u:"https://github.com/abdelrahman-ahmed565/producer-consumer-os",l:"code on GitHub"}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+document.getElementById('disks').innerHTML=projects.map(p=>`<article class="disk${p.w?' wide':''}" style="--c:${p.c}"><h3>${esc(p.t)}</h3><p class="meta">${esc(p.m)}</p><p>${esc(p.d)}</p>${p.u?`<a href="${p.u}">${esc(p.l)} →</a>`:''}</article>`).join('');
+const skills=[
+  ["Languages","Python, Java, JavaScript, C++, SQL, HTML/CSS"],
+  ["Machine learning","PyTorch, TensorFlow, transformers, graph neural networks, optimal transport"],
+  ["Systems & security","Linux, Raspberry Pi, ASCON, TCP/IP, routing and switching"],
+  ["Product","React Native / Expo, Git, Cloudflare, bilingual EN/AR sites, short-form video"]
+];
+document.getElementById('skillgrid').innerHTML=skills.map(([h,s])=>`<div><h3>${h}</h3><p style="margin:0">${s}</p></div>`).join('');
+const ck=document.getElementById('clock');const tick=()=>{const d=new Date();ck.textContent=d.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})};tick();setInterval(tick,15000);
+}
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const root=document.documentElement;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+const cv=document.getElementById('room');
+let R;
+try{ if(!window.THREE) throw 0; R=new THREE.WebGLRenderer({canvas:cv,antialias:false,powerPreference:'low-power'}); }catch(e){ root.classList.add('nogl'); }
+if(R){
+cv.addEventListener('webglcontextlost',e=>{e.preventDefault();root.classList.add('nogl')});
+R.setPixelRatio(1);
+R.setClearColor(0x1b1326);
+const scene=new THREE.Scene();
+scene.fog=new THREE.Fog(0x1b1326,7,14);
+const cam=new THREE.PerspectiveCamera(50,1,0.05,40);
+
+// ---------- helpers ----------
+const mats={};
+const M=c=>mats[c]||(mats[c]=new THREE.MeshLambertMaterial({color:c,flatShading:true}));
+const unit=new THREE.BoxGeometry(1,1,1);
+function box(w,h,d,c,x,y,z,p=scene){const m=new THREE.Mesh(unit,typeof c==='number'||typeof c==='string'?M(c):c);m.scale.set(w,h,d);m.position.set(x,y,z);p.add(m);return m}
+function cyl(rt,rb,h,c,x,y,z,seg=10,p=scene){const m=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,seg),typeof c==='object'?c:M(c));m.position.set(x,y,z);p.add(m);return m}
+function tex(w,h,draw,rep){const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');draw(g,w,h);const t=new THREE.CanvasTexture(c);t.magFilter=THREE.NearestFilter;t.minFilter=THREE.NearestFilter;t.generateMipmaps=false;if(rep){t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rep[0],rep[1])}t.__c=c;t.__g=g;return t}
+function plane(w,h,mat,x,y,z,ry=0,rx=0){const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),mat);m.position.set(x,y,z);m.rotation.set(rx,ry,0);scene.add(m);return m}
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const PI=Math.PI;
+
+// ---------- room shell ----------
+const wall=tex(64,64,(g)=>{g.fillStyle='#9d7fb8';g.fillRect(0,0,64,64);g.fillStyle='#8b6ea6';for(let x=0;x<64;x+=16)g.fillRect(x,0,6,64);g.fillStyle='#c9a6e0';for(let y=4;y<64;y+=16)for(let x=10;x<64;x+=16)g.fillRect(x,y,2,2)},[8,4]);
+const wallM=new THREE.MeshLambertMaterial({map:wall});
+plane(6,3,wallM,0,1.5,-3);
+plane(6,3,wallM,-3,1.5,0,PI/2);
+plane(6,3,wallM,3,1.5,0,-PI/2);
+plane(6,3,wallM,0,1.5,3,PI);
+plane(6,6,M(0x2a1f36),0,3,0,0,PI/2);
+const carpet=tex(32,32,(g)=>{g.fillStyle='#2f6f73';g.fillRect(0,0,32,32);g.fillStyle='#285f63';for(let i=0;i<60;i++)g.fillRect(rnd()*32|0,rnd()*32|0,1,1)},[12,12]);
+plane(6,6,new THREE.MeshLambertMaterial({map:carpet}),0,0,0,0,-PI/2);
+// baseboards
+box(6,0.1,0.03,0xe8dcc4,0,0.05,-2.98);box(0.03,0.1,6,0xe8dcc4,-2.98,0.05,0);box(0.03,0.1,6,0xe8dcc4,2.98,0.05,0);
+// rug
+const rug=tex(64,64,(g)=>{g.fillStyle='#ff5fa2';g.fillRect(0,0,64,64);g.fillStyle='#ffd23f';g.fillRect(4,4,56,56);g.fillStyle='#3a6ea5';g.fillRect(8,8,48,48);g.fillStyle='#ffd23f';for(let i=0;i<4;i++){g.fillRect(14+i*10,20,4,24)}g.fillStyle='#ff5fa2';g.fillRect(20,28,24,8)});
+plane(1.9,1.4,new THREE.MeshLambertMaterial({map:rug}),0.2,0.005,-0.2,0,-PI/2);
+
+// ---------- desk + computer (slot: desk, crtMonitor, tower) ----------
+const wood=0x8a5a3b;
+box(1.9,0.06,0.8,wood,-0.5,0.75,-2.55);
+box(0.06,0.72,0.76,0x6e472e,-1.42,0.36,-2.55);box(0.06,0.72,0.76,0x6e472e,0.42,0.36,-2.55);
+box(0.5,0.6,0.7,0x7a5034,0.15,0.36,-2.55); // drawer unit
+for(let i=0;i<3;i++){box(0.44,0.16,0.02,0x8f603f,0.15,0.6-i*0.19,-2.19);box(0.1,0.02,0.02,0xd9c08a,0.15,0.6-i*0.19,-2.17)}
+const beige=0xd8cfb4;
+const crt=new THREE.Group();crt.position.set(-0.75,0.78,-2.6);scene.add(crt);
+box(0.56,0.48,0.46,beige,0,0.27,0,crt);
+box(0.42,0.36,0.3,0xcfc5a8,0,0.25,-0.33,crt);
+box(0.3,0.04,0.3,beige,0,0.02,0,crt);
+const crtC=tex(256,192,()=>{});
+const crtM=new THREE.MeshBasicMaterial({map:crtC});
+const screen=new THREE.Mesh(new THREE.PlaneGeometry(0.44,0.33),crtM);screen.position.set(0,0.29,0.232);crt.add(screen);
+box(0.03,0.02,0.01,0x33ff99,0.22,0.06,0.232,crt);
+const tower=new THREE.Group();tower.position.set(-0.08,0.78,-2.65);scene.add(tower);
+box(0.2,0.46,0.48,beige,0,0.23,0,tower);
+box(0.14,0.02,0.01,0x333333,0,0.36,0.241,tower);box(0.14,0.02,0.01,0x333333,0,0.3,0.241,tower);
+const led=box(0.02,0.02,0.01,new THREE.MeshBasicMaterial({color:0x33ff66}),0.05,0.08,0.241,tower);
+box(0.52,0.03,0.17,beige,-0.75,0.795,-2.2);box(0.46,0.01,0.12,0x9c947e,-0.75,0.812,-2.2);
+box(0.06,0.025,0.09,beige,-0.38,0.792,-2.2);box(0.22,0.004,0.2,0x3a6ea5,-0.38,0.781,-2.2);
+// floppy stack (reused instances)
+['#111','#ff5fa2','#3a6ea5','#ffb347','#7fba00'].forEach((c,i)=>box(0.09,0.008,0.09,c,0.3,0.79+i*0.009,-2.35).rotation.y=i*0.15);
+// mug
+cyl(0.04,0.035,0.09,0xff5fa2,-1.2,0.825,-2.25);
+// desk lamp (slot: deskLamp)
+cyl(0.07,0.08,0.02,0x222222,0.3,0.79,-2.75);box(0.015,0.4,0.015,0x222222,0.3,0.99,-2.75);
+const shade=cyl(0.04,0.11,0.12,0xff3b3b,0.3,1.17,-2.65,12);shade.rotation.x=0.6;
+const lampL=new THREE.PointLight(0xffc27a,1.3,4,1.5);lampL.position.set(0.3,1.05,-2.5);scene.add(lampL);
+// lava lamp (slot: lavaLamp)
+cyl(0.06,0.07,0.08,0x777788,-1.28,0.82,-2.6,8);
+const glass=cyl(0.035,0.06,0.28,new THREE.MeshLambertMaterial({color:0xff4fa0,transparent:true,opacity:.55,emissive:0x661133}),-1.28,1.0,-2.6,10);
+cyl(0.035,0.035,0.04,0x777788,-1.28,1.16,-2.6,8);
+const blobs=[0,1,2].map(i=>{const b=new THREE.Mesh(new THREE.SphereGeometry(0.022+i*0.006,6,5),new THREE.MeshBasicMaterial({color:0xffb347}));b.position.set(-1.28,0.95,-2.6);scene.add(b);return b});
+const lavaL=new THREE.PointLight(0xff5fa2,0.5,1.5);lavaL.position.set(-1.28,1.05,-2.45);scene.add(lavaL);
+// chair (slot: chair)
+const chair=new THREE.Group();chair.position.set(-0.6,0,-1.75);chair.rotation.y=0.35;scene.add(chair);
+cyl(0.03,0.03,0.4,0x222222,0,0.22,0,6,chair);box(0.5,0.08,0.48,0x3a6ea5,0,0.46,0,chair);box(0.48,0.55,0.07,0x3a6ea5,0,0.8,0.24,chair);
+for(let i=0;i<5;i++){const a=i/5*PI*2;box(0.3,0.03,0.04,0x222222,Math.cos(a)*0.13,0.04,Math.sin(a)*0.13,chair).rotation.y=-a}
+// glow from CRT
+const crtL=new THREE.PointLight(0x55ffcc,0.6,2.2);crtL.position.set(-0.75,1.1,-2.2);scene.add(crtL);
+
+// ---------- research corkboard (slot: corkboard) ----------
+box(1.24,0.9,0.04,0x5a3a22,1.6,1.65,-2.98);
+box(1.14,0.8,0.04,0xb5814e,1.6,1.65,-2.96);
+const card=(lines,bg)=>new THREE.MeshLambertMaterial({map:tex(128,96,(g,w,h)=>{g.fillStyle=bg;g.fillRect(0,0,w,h);g.fillStyle='#1a1a1a';g.font='bold 20px monospace';lines.forEach((l,i)=>g.fillText(l,8,28+i*24))})});
+const cards=[[['UBC','LIVS LAB','TRACKING'],'#fff6c2',1.25,1.85],[['GNN','BRANCH','+ OT ATTN'],'#ffffff',1.75,1.9],[['ASCON','IoT · RPi','LEAD AUTH'],'#c8f0ff',1.3,1.42],[['THREAT','INDEX','psutil'],'#ffd0e4',1.9,1.42]];
+const pins=[];
+cards.forEach(([l,bg,x,y],i)=>{const p=plane(0.3,0.22,card(l,bg),x,y,-2.935);p.rotation.z=(rnd()-.5)*0.12;const pin=new THREE.Mesh(new THREE.SphereGeometry(0.014,6,4),M(0xe22222));pin.position.set(x,y+0.09,-2.92);scene.add(pin);pins.push(pin.position)});
+const str=new THREE.Line(new THREE.BufferGeometry().setFromPoints([pins[0],pins[1],pins[3],pins[2],pins[0]]),new THREE.LineBasicMaterial({color:0xe22222}));scene.add(str);
+
+// ---------- posters on left wall (slot: poster) ----------
+const poster=(fn)=>new THREE.MeshLambertMaterial({map:tex(96,128,fn)});
+plane(0.55,0.75,poster((g)=>{g.fillStyle='#120a2a';g.fillRect(0,0,96,128);for(let y=0;y<6;y++)for(let x=0;x<6;x++){const v=Math.max(0,1-Math.abs(x-y)*0.35)*(0.4+rnd()*0.6);g.fillStyle=`rgba(255,${120+v*120|0},${80},${v})`;g.fillRect(12+x*12,20+y*12,11,11)}g.fillStyle='#ffb347';g.font='bold 13px monospace';g.fillText('ATTENTION',10,108);g.fillStyle='#ff5fa2';g.fillText('Q·Kᵀ/√d',18,122)}),-2.98,1.75,-1.95,PI/2);
+plane(0.55,0.75,poster((g)=>{g.fillStyle='#ffd23f';g.fillRect(0,0,96,128);g.fillStyle='#111';g.fillRect(34,40,28,26);g.fillStyle='#ffd23f';g.fillRect(40,46,16,14);g.fillStyle='#111';g.fillRect(28,62,40,34);g.fillStyle='#ffd23f';g.fillRect(45,72,6,12);g.fillStyle='#111';g.font='bold 12px monospace';g.fillText('LOW POWER',14,18);g.fillText('HIGH SECURITY',4,116)}),-2.98,1.75,-1.25,PI/2);
+plane(0.5,0.62,poster((g)=>{const gr=g.createLinearGradient(0,0,0,128);gr.addColorStop(0,'#2a1b4a');gr.addColorStop(.6,'#ff5fa2');gr.addColorStop(1,'#ffb347');g.fillStyle=gr;g.fillRect(0,0,96,128);g.fillStyle='#ffd23f';g.beginPath();g.arc(48,78,22,PI,0);g.fill();g.strokeStyle='#3a1a5a';for(let y=82;y<128;y+=6){g.beginPath();g.moveTo(0,y);g.lineTo(96,y);g.stroke()}g.fillStyle='#fff';g.font='bold 12px monospace';g.fillText('HELLO,',8,22);g.fillText('WORLD',8,38)}),-2.98,1.0,-1.6,PI/2);
+
+// ---------- bookshelf (slot: bookshelf, book instances, trophy) ----------
+const sh=new THREE.Group();sh.position.set(-2.78,0,0.5);scene.add(sh);
+box(0.4,1.9,0.04,0x6e472e,0,0.95,-0.7,sh);box(0.4,1.9,0.04,0x6e472e,0,0.95,0.7,sh);box(0.03,1.9,1.4,0x5a3a22,-0.19,0.95,0,sh);
+for(let i=0;i<5;i++)box(0.4,0.03,1.4,0x7a5034,0,0.02+i*0.46,0,sh);
+const bookCols=[0xff5fa2,0x3a6ea5,0xffb347,0x7fba00,0xe8dcc4,0x8b2be2,0x00a4ef,0xdd3333,0x2f6f73];
+for(let s=0;s<4;s++){let z=-0.66;const end=s===3?0.1:0.66;while(z<end){const w=0.04+rnd()*0.05,h=0.25+rnd()*0.15;box(0.26,h,w,bookCols[(rnd()*bookCols.length)|0],0.02,0.035+s*0.46+h/2,z+w/2,sh);z+=w+0.004;if(rnd()<0.06)z+=0.08}}
+// trophy (QuickServe 1st place)
+const gold=new THREE.MeshLambertMaterial({color:0xffd23f,emissive:0x442200});
+box(0.12,0.05,0.12,0x222222,0,1.43,0.4,sh);cyl(0.015,0.015,0.08,gold,0,1.5,0.4,6,sh);cyl(0.07,0.03,0.1,gold,0,1.59,0.4,10,sh);
+// software boxes on top
+box(0.22,0.28,0.08,0xff5fa2,0,1.98,-0.3,sh);box(0.22,0.28,0.08,0x3a6ea5,0,1.98,-0.18,sh);box(0.22,0.24,0.08,0xffb347,0,1.96,-0.06,sh);
+// plant
+cyl(0.12,0.09,0.25,0xb5532e,-2.6,0.125,1.6);for(let i=0;i<7;i++){const l=new THREE.Mesh(new THREE.ConeGeometry(0.05,0.6,4),M(0x3f9a4a));l.position.set(-2.6+(rnd()-.5)*0.1,0.5,1.6+(rnd()-.5)*0.1);l.rotation.set((rnd()-.5)*0.8,0,(rnd()-.5)*0.8);scene.add(l)}
+
+// ---------- window with dusk skyline (slot: window) ----------
+const sky=tex(256,192,(g,w,h)=>{const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,'#24164a');gr.addColorStop(.55,'#b04a8a');gr.addColorStop(.8,'#ff8a5b');gr.addColorStop(1,'#ffc47a');g.fillStyle=gr;g.fillRect(0,0,w,h);g.fillStyle='#ffd9a0';g.beginPath();g.arc(170,150,22,0,PI*2);g.fill();for(let i=0;i<30;i++){g.fillStyle='#fff';g.fillRect(rnd()*w|0,rnd()*70|0,1,1)}let x=0;while(x<w){const bw=10+rnd()*24|0,bh=30+rnd()*90|0;g.fillStyle='#1a1030';g.fillRect(x,h-bh,bw,bh);if(rnd()<0.15){g.fillRect(x+bw/2-1,h-bh-20,2,20)}g.fillStyle='#ffd23f';for(let yy=h-bh+5;yy<h-4;yy+=7)for(let xx=x+3;xx<x+bw-3;xx+=5)if(rnd()<0.3)g.fillRect(xx,yy,2,3);x+=bw+1}});
+plane(1.5,1.1,new THREE.MeshBasicMaterial({map:sky}),2.975,1.65,0.35,-PI/2);
+box(0.06,1.2,0.06,0xe8dcc4,2.95,1.65,-0.43);box(0.06,1.2,0.06,0xe8dcc4,2.95,1.65,1.13);box(0.06,0.06,1.6,0xe8dcc4,2.95,2.23,0.35);box(0.16,0.05,1.7,0xe8dcc4,2.9,1.08,0.35);box(0.04,1.1,0.04,0xe8dcc4,2.95,1.65,0.35);
+box(0.08,2.2,0.35,0xff5fa2,2.9,1.55,-0.75);box(0.08,2.2,0.35,0xff5fa2,2.9,1.55,1.45);
+const sunL=new THREE.DirectionalLight(0xff9a6a,0.55);sunL.position.set(5,2.5,0.5);scene.add(sunL);
+// Thani moving boxes (slot: cardboardBox)
+const lbl=new THREE.MeshLambertMaterial({map:tex(128,128,(g)=>{g.fillStyle='#c79a5e';g.fillRect(0,0,128,128);g.fillStyle='#a8834a';g.fillRect(56,0,16,128);g.fillStyle='#1a1a1a';g.font='bold 26px monospace';g.fillText('THANI',22,60);g.font='bold 14px monospace';g.fillText('PRE-LOVED',24,84);g.fillStyle='#d33';g.fillText('↑ THIS WAY UP',8,112)})});
+box(0.5,0.45,0.5,0xc79a5e,2.35,0.225,0.75);plane(0.5,0.45,lbl,2.098,0.225,0.75,-PI/2);
+box(0.36,0.3,0.36,0xc79a5e,2.4,0.6,0.7).rotation.y=0.3;
+
+// ---------- side table + phone (slot: phone, answeringMachine) ----------
+box(0.6,0.04,0.5,wood,2.45,0.55,1.85);for(const [dx,dz] of [[-.26,-.21],[.26,-.21],[-.26,.21],[.26,.21]])box(0.04,0.53,0.04,0x6e472e,2.45+dx,0.27,1.85+dz);
+const ph=new THREE.Group();ph.position.set(2.42,0.57,1.8);ph.rotation.y=-1.2;scene.add(ph);
+box(0.2,0.07,0.24,0xdd3333,0,0.035,0,ph);box(0.08,0.01,0.1,0xeeeeee,0,0.075,0.04,ph);
+box(0.07,0.05,0.24,0xdd3333,0,0.1,-0.04,ph);box(0.08,0.06,0.06,0xdd3333,0,0.09,-0.15,ph);box(0.08,0.06,0.06,0xdd3333,0,0.09,0.07,ph);
+box(0.18,0.05,0.14,0x222222,2.5,0.6,2.05);
+const ans=box(0.02,0.012,0.02,new THREE.MeshBasicMaterial({color:0xff2222}),2.43,0.63,2.0);
+
+scene.add(new THREE.AmbientLight(0x9a88c0,0.55));
+scene.add(new THREE.HemisphereLight(0xb9a4ff,0x2f6f73,0.35));
+
+// ---------- CRT text ----------
+const crtText={
+ home:['C:\\> whoami','abdelrahman ahmed','cs @ aus · class of 27','ml research','founder of thani','','C:\\> scroll to explore'],
+ about:['C:\\> type readme.txt','research by day,','shipping by night.','','dean\'s list · sp 2026','based in the uae'],
+ research:['C:\\> run research.bat','[ok] ubc · tracking','[ok] gnn branch','[ok] ot attention','[..] ascon paper','     in preparation'],
+ projects:['C:\\> dir a:\\','RAQIB     AI-SEC','MITHQAL   APP','ITPS      WEB','QSERVE    1ST','SUMMARIZE CLI','CLUBS     TEAM','PRODCONS  C'],
+ venture:['C:\\> ping thani.now','reply: pre-loved','reply: free to list','reply: 0% commission','','sharjah, uae'],
+ skills:['C:\\> mem /skills','python   ########','pytorch  ######','java     ######','linux    #####','leading  ######'],
+ contact:['ATDT linkedin...','CONNECT 56000','','leave a message','after the beep.','','*beep*']
+};
+const cg=crtC.__g;let crtKey='',crtStart=0;
+function drawCRT(now){const lines=crtText[crtKey]||crtText.home;const n=Math.floor((now-crtStart)/45);cg.fillStyle='#061a12';cg.fillRect(0,0,256,192);cg.font='15px monospace';cg.fillStyle='#6dffb0';let left=n;lines.forEach((l,i)=>{const s=reduce.matches?l:l.slice(0,Math.max(0,left));left-=l.length;cg.fillText(s,10,24+i*22)});if(Math.floor(now/500)%2){cg.fillRect(10+((lines[lines.length-1]||'').length%28)*0,24+(lines.length)*22-14,9,15)}cg.fillStyle='rgba(0,0,0,.28)';for(let y=0;y<192;y+=3)cg.fillRect(0,y,256,1);crtC.needsUpdate=true}
+
+// ---------- camera path ----------
+const K={
+ home:[[2.35,1.9,2.8],[-0.5,0.95,-1.7]],
+ about:[[-0.72,1.12,-1.25],[-0.75,1.04,-2.6]],
+ research:[[1.4,1.62,-0.95],[1.6,1.64,-3]],
+ projects:[[-1.25,1.3,0.95],[-2.85,1.15,0.45]],
+ venture:[[0.75,1.35,1.3],[3,0.95,0.55]],
+ skills:[[-1.35,1.55,-0.75],[-3,1.45,-1.55]],
+ contact:[[1.55,1.1,2.55],[2.5,0.62,1.75]],
+ foot:[[2.6,2.5,2.9],[-0.6,0.7,-1.5]]
+};
+const secs=[...document.querySelectorAll('section[data-cam]')];
+const links=[...document.querySelectorAll('.nav a')];
+let anchors=[];
+const V=a=>new THREE.Vector3(...a);
+const cur={p:V(K.home[0]),l:V(K.home[1])},tgt={p:V(K.home[0]),l:V(K.home[1])};
+const ss=t=>t*t*(3-2*t);
+function measure(){anchors=secs.map(s=>({k:s.dataset.cam,y:s.offsetTop+s.offsetHeight/2-innerHeight/2}));anchors.push({k:'foot',y:document.documentElement.scrollHeight-innerHeight+1})}
+let active='';
+function target(){const y=scrollY;let i=0;while(i<anchors.length-2&&y>=anchors[i+1].y)i++;const a=anchors[i],b=anchors[i+1];let t=Math.min(1,Math.max(0,(y-a.y)/Math.max(1,b.y-a.y)));t=ss(Math.min(1,Math.max(0,(t-0.3)/0.4)));const A=K[a.k],B=K[b.k];tgt.p.copy(V(A[0])).lerp(V(B[0]),t);tgt.l.copy(V(A[1])).lerp(V(B[1]),t);const k=t<0.5?a.k:(b.k==='foot'?a.k:b.k);if(k!==active){active=k;crtKey=k;crtStart=performance.now();links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+k))}}
+
+// ---------- sizing (low-res pixel look) ----------
+let W=0,H=0;
+function size(){W=innerWidth;H=innerHeight;const px=W>1400?3:W>700?2.5:2;R.setSize(Math.ceil(W/px),Math.ceil(H/px),false);cam.aspect=W/H;cam.fov=W<700?62:50;if(W>900)cam.setViewOffset(W,H,-W*0.2,0,W,H);else cam.setViewOffset(W,H,0,H*0.2,W,H);cam.updateProjectionMatrix();measure()}
+addEventListener('resize',size);size();
+addEventListener('load',measure);setTimeout(measure,800);
+let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/W-.5;my=e.clientY/H-.5},{passive:true});
+
+let last=performance.now(),lastCrt=0;
+function loop(now){const dt=Math.min(0.1,(now-last)/1000);last=now;target();
+ if(reduce.matches){cur.p.copy(tgt.p);cur.l.copy(tgt.l)}else{const f=1-Math.exp(-dt*5);cur.p.lerp(tgt.p,f);cur.l.lerp(tgt.l,f)}
+ cam.position.copy(cur.p);if(!reduce.matches){cam.position.x+=mx*0.08;cam.position.y-=my*0.05}cam.lookAt(cur.l);
+ if(!reduce.matches){blobs.forEach((b,i)=>{b.position.y=0.92+0.1*(0.5+0.5*Math.sin(now/1400+i*2.1));b.position.x=-1.28+0.012*Math.sin(now/900+i)});lavaL.intensity=0.45+0.1*Math.sin(now/700)}
+ led.material.color.setHex(Math.random()<0.3?0x113311:0x33ff66);
+ ans.material.color.setHex(Math.floor(now/600)%2?0xff2222:0x330000);
+ if(now-lastCrt>80){drawCRT(now);lastCrt=now}
+ R.render(scene,cam);requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+}
+}
+</script>
+</body>
+</html>

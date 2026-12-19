@@ -81,7 +81,7 @@ section{min-height:115vh;display:flex;align-items:center;padding:80px clamp(12px
       <h1 style="font-size:clamp(48px,9vw,76px)">Abdelrahman Ahmed</h1>
       <p style="font-size:18px;margin-bottom:.4em"><b>Computer Science, American University of Sharjah · Class of 2027</b></p>
       <p style="font-size:17px">Machine learning and computer vision researcher (University of British Columbia), IoT security researcher at AUS, and founder of <b>Thani</b>, a licensed UAE marketplace. I take ideas from research papers to products people use.</p>
-      <ul class="chips"><li>Computer vision</li><li>Transformers &amp; GNNs</li><li>IoT security</li><li>Product &amp; startups</li></ul>
+      <ul class="chips"><li>Computer vision</li><li>Transformers &amp; GNNs</li><li>IoT security</li><li>Local LLMs</li><li>Product &amp; startups</li></ul>
       <div class="row">
         <a class="btn go" href="https://abdelrahman-ahmed565.github.io/portfolio/Abdelrahman_Ahmed_CV.pdf">Download CV</a>
         <a class="btn" href="#research">Research</a>
@@ -179,7 +179,7 @@ section{min-height:115vh;display:flex;align-items:center;padding:80px clamp(12px
       <div class="row" style="margin-top:6px"><a class="btn go" href="https://thani.now">Visit thani.now</a></div>
       <div class="disks" style="margin-top:18px">
         <article class="disk" style="--c:#34e0c4"><h3>Raqib</h3><p class="meta">Co-founder · with Tala Abed · Dec 2026</p><p>Arabic-first security for AI agents: a prompt-injection detector and benchmark that handles Arabic obfuscation such as tatweel and zero-width characters, where existing detectors over-flag ordinary Arabic text. The demo runs the model fully in the browser.</p></article>
-        <article class="disk" style="--c:#ffb347"><h3>Tagmee3a</h3><p class="meta">Founder · Dec 2026</p><p>A marketplace bringing Egypt's local shops and brands online. I designed the brand identity and colour system and built and deployed the website.</p><a href="https://tagmee3a.com">tagmee3a.com →</a></article>
+        <article class="disk" style="--c:#ffb347"><h3>Tagmee3a</h3><p class="meta">Co-founder · Dec 2026</p><p>A marketplace bringing Egypt's local shops and brands online. I designed the brand identity and colour system and built and deployed the website.</p><a href="https://tagmee3a.com">tagmee3a.com →</a></article>
       </div>
     </div>
   </div>
@@ -222,7 +222,7 @@ section{min-height:115vh;display:flex;align-items:center;padding:80px clamp(12px
       <div class="cvdoc">
         <h3>Education</h3><p>BSc Computer Science, American University of Sharjah · expected May 2027 · Dean's List, Spring 2026</p>
         <h3>Research</h3><p>Research Assistant, UBC Okanagan (ML &amp; computer vision), Jun – Aug 2026<br>Undergraduate Researcher, AUS (IoT security), Sep 2025 – present</p>
-        <h3>Ventures</h3><p>Founder, Thani · Co-founder, Raqib · Founder, Tagmee3a</p>
+        <h3>Ventures</h3><p>Founder, Thani · Co-founder, Raqib · Co-founder, Tagmee3a</p>
         <h3>Leadership</h3><p>Co-founder &amp; President, AUS Blockchain Club · Course Grader, AUS</p>
       </div>
       <div class="row"><a class="btn go" href="https://abdelrahman-ahmed565.github.io/portfolio/Abdelrahman_Ahmed_CV.pdf">Download CV (PDF)</a><a class="btn" href="#contact">Contact</a></div>
@@ -262,9 +262,11 @@ section{min-height:115vh;display:flex;align-items:center;padding:80px clamp(12px
 {
 const projects=[
   {c:"#ff5fa2",t:"Mithqal",m:"iOS app · React Native / Expo",d:"A Qur'an reading and prayer streak tracker with the full Arabic text and translation, offline audio, spoken dhikr reminders and streak celebrations. Now on version 1.0.2."},
+  {c:"#8b2be2",t:"PromptSmith",m:"Local LLM · QLoRA fine-tune · in progress",d:"My own prompt-engineering assistant: a Qwen 4B model fine-tuned with QLoRA in Unsloth on about 290 curated examples, trained on a single laptop GPU and served offline through Ollama with a custom chat app."},
   {c:"#3a6ea5",t:"ITPS website",m:"Bilingual EN/AR company site",d:"Designed and shipped the site for a family IT business with branches in Saudi Arabia and Dubai, deployed on Cloudflare with tuned link previews.",u:"https://itps.ws",l:"itps.ws"},
   {c:"#ffd700",t:"AUS QuickServe",m:"1st place of 12 teams",d:"Full-stack food ordering site for campus (HTML, CSS, JS, Java, MySQL). I led the backend and database."},
   {c:"#00a4ef",t:"Offline summarizer",m:"Python CLI · local LLM",d:"Summarizes PDFs fully offline through Jan AI in under two minutes per document, so nothing leaves the machine.",u:"https://github.com/abdelrahman-ahmed565/Offline-AI",l:"code on GitHub"},
+  {c:"#ff8a5b",t:"Masar",m:"MENA Ignite Hackathon · GSMA × Nokia · 2026",d:"A two-person hackathon concept: an AI agent that reads mobile-network congestion through CAMARA APIs as an early warning for dangerous crowd density at mass gatherings, and prioritises responder connectivity where it peaks."},
   {c:"#7fba00",t:"Club Events Manager",m:"COE420 team project · 3 people",d:"A system for student clubs to manage budgets, set up events and talk to members, taken from requirements and feasibility through data-flow and object models.",u:"https://github.com/COE420-Team12-F26/ClubEventsManagementSystem",l:"repo on GitHub"},
   {c:"#ffb347",t:"Producer–consumer",m:"C · POSIX threads",d:"A multithreaded bounded buffer synchronized with semaphores and a mutex, no busy-waiting, plus urgent-first priority and throughput and latency metrics.",u:"https://github.com/abdelrahman-ahmed565/producer-consumer-os",l:"code on GitHub"}
 ];
@@ -272,7 +274,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 document.getElementById('disks').innerHTML=projects.map(p=>`<article class="disk${p.w?' wide':''}" style="--c:${p.c}"><h3>${esc(p.t)}</h3><p class="meta">${esc(p.m)}</p><p>${esc(p.d)}</p>${p.u?`<a href="${p.u}">${esc(p.l)} →</a>`:''}</article>`).join('');
 const skills=[
   ["Languages","Python, Java, JavaScript, C++, SQL, HTML/CSS"],
-  ["Machine learning","PyTorch, TensorFlow, transformers, graph neural networks, optimal transport"],
+  ["Machine learning","PyTorch, TensorFlow, transformers, graph neural networks, optimal transport, QLoRA fine-tuning (Unsloth), Ollama"],
   ["Systems & security","Linux, Raspberry Pi, ASCON, TCP/IP, routing and switching"],
   ["Product","React Native / Expo, Git, Cloudflare, bilingual EN/AR sites, short-form video"]
 ];
@@ -421,8 +423,8 @@ const crtText={
  home:['C:\\> whoami','abdelrahman ahmed','cs @ aus · class of 27','ml research','founder of thani','','C:\\> scroll to explore'],
  about:['C:\\> type profile.txt','bsc computer science','aus · class of 2027','dean\'s list · sp 2026','','research -> product']
  research:['C:\\> run research.bat','[ok] ubc · tracking','[ok] gnn branch','[ok] ot attention','[..] ascon paper','     in preparation'],
- projects:['C:\\> dir a:\\','RAQIB     AI-SEC','MITHQAL   APP','ITPS      WEB','QSERVE    1ST','SUMMARIZE CLI','CLUBS     TEAM','PRODCONS  C'],
- venture:['C:\\> dir ventures','THANI     FOUNDER','RAQIB     CO-FOUNDER','TAGMEE3A  FOUNDER','','build. ship. repeat.'],
+ projects:['C:\\> dir a:\\','MITHQAL   APP','PROMPTSM  LLM','ITPS      WEB','QSERVE    1ST','SUMMARIZE CLI','CLUBS     TEAM','PRODCONS  C'],
+ venture:['C:\\> dir ventures','THANI     FOUNDER','RAQIB     CO-FOUNDER','TAGMEE3A  CO-FOUND','','build. ship. repeat.'],
  skills:['C:\\> mem /skills','python   ########','pytorch  ######','java     ######','linux    #####','leading  ######'],
  cv:['C:\\> print cv.pdf','abdelrahman ahmed','education    [ok]','research     [ok]','ventures     [ok]','','1 page. ready.'],
  contact:['ATDT linkedin...','CONNECT 56000','','leave a message','after the beep.','','*beep*']

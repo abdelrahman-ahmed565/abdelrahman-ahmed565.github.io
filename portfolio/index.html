@@ -97,7 +97,7 @@ section{min-height:115vh;display:flex;align-items:center;padding:80px clamp(12px
     <div class="pane">
       <h2>Profile</h2>
       <p>I'm a Computer Science undergraduate at the American University of Sharjah, graduating in May 2027, and on the Dean's List for Spring 2026. My work sits where research meets product: rigorous experimentation on one side, shipping software to real users on the other.</p>
-      <p>In 2026 I was a Research Assistant in visual object tracking at the University of British Columbia, and I lead an IoT security paper at AUS. Alongside my studies I founded Thani, co-founded Raqib, an Arabic-first AI security project, and built an iOS app and production websites.</p>
+      <p>In 2026 I was a Research Assistant in visual object tracking at the University of British Columbia, and I lead an IoT security paper at AUS. Alongside my studies I founded Thani, co-founded Arcasa, a room-planning app, and Raqib, an Arabic-first AI security project, and built my own local AI model, an iOS app and production websites.</p>
       <ul class="chips"><li>Dean's List, Spring 2026</li><li>Lead author, paper in preparation</li><li>Licensed founder</li><li>Arabic &amp; English</li></ul>
       <p class="meta" style="margin:10px 0 0">Based in the UAE · Seeking ML, research and software engineering internships for 2027</p>
     </div>
@@ -178,6 +178,7 @@ section{min-height:115vh;display:flex;align-items:center;padding:80px clamp(12px
       </ul>
       <div class="row" style="margin-top:6px"><a class="btn go" href="https://thani.now">Visit thani.now</a></div>
       <div class="disks" style="margin-top:18px">
+        <article class="disk wide" style="--c:#ff5fa2"><h3>Arcasa</h3><p class="meta">Co-founder · with Adham · 2026</p><p>A room-planning app for UAE homes. You scan a room with an iPhone or type in its measurements, place real furniture at its real size in 2D and 3D, and Arcasa checks every piece against walls, other furniture and the door's swing before you buy. It marks each piece Fits, Tight or Too big, suggests pieces that fit, and exports a floor plan and a shopping list. Arabic and English, works offline; we built the web app, iPhone app, backend, 3D view and fit engine ourselves.</p><a href="https://arcasa-app.netlify.app">arcasa-app.netlify.app →</a></article>
         <article class="disk" style="--c:#34e0c4"><h3>Raqib</h3><p class="meta">Co-founder · with Tala Abed · Dec 2026</p><p>Arabic-first security for AI agents: a prompt-injection detector and benchmark that handles Arabic obfuscation such as tatweel and zero-width characters, where existing detectors over-flag ordinary Arabic text. The demo runs the model fully in the browser.</p></article>
         <article class="disk" style="--c:#ffb347"><h3>Tagmee3a</h3><p class="meta">Co-founder · Dec 2026</p><p>A marketplace bringing Egypt's local shops and brands online. I designed the brand identity and colour system and built and deployed the website.</p><a href="https://tagmee3a.com">tagmee3a.com →</a></article>
       </div>
@@ -222,7 +223,7 @@ section{min-height:115vh;display:flex;align-items:center;padding:80px clamp(12px
       <div class="cvdoc">
         <h3>Education</h3><p>BSc Computer Science, American University of Sharjah · expected May 2027 · Dean's List, Spring 2026</p>
         <h3>Research</h3><p>Research Assistant, UBC Okanagan (ML &amp; computer vision), Jun – Aug 2026<br>Undergraduate Researcher, AUS (IoT security), Sep 2025 – present</p>
-        <h3>Ventures</h3><p>Founder, Thani · Co-founder, Raqib · Co-founder, Tagmee3a</p>
+        <h3>Ventures</h3><p>Founder, Thani · Co-founder, Arcasa · Co-founder, Raqib · Co-founder, Tagmee3a</p>
         <h3>Leadership</h3><p>Co-founder &amp; President, AUS Blockchain Club · Course Grader, AUS</p>
       </div>
       <div class="row"><a class="btn go" href="https://abdelrahman-ahmed565.github.io/portfolio/Abdelrahman_Ahmed_CV.pdf">Download CV (PDF)</a><a class="btn" href="#contact">Contact</a></div>
@@ -262,7 +263,7 @@ section{min-height:115vh;display:flex;align-items:center;padding:80px clamp(12px
 {
 const projects=[
   {c:"#ff5fa2",t:"Mithqal",m:"iOS app · React Native / Expo",d:"A Qur'an reading and prayer streak tracker with the full Arabic text and translation, offline audio, spoken dhikr reminders and streak celebrations. Now on version 1.0.2."},
-  {c:"#8b2be2",t:"PromptSmith",m:"Local LLM · QLoRA fine-tune · in progress",d:"My own prompt-engineering assistant: a Qwen 4B model fine-tuned with QLoRA in Unsloth on about 290 curated examples, trained on a single laptop GPU and served offline through Ollama with a custom chat app."},
+  {c:"#8b2be2",t:"PromptSmith",w:1,m:"Local LLM on my PC · Unsloth · Ollama",d:"My own prompt-engineering AI that runs offline on my laptop. I fine-tuned Qwen 4B with QLoRA in Unsloth on a curated set of examples across websites, 3D, video and business writing, iterated through four versions (training loss down from 0.98 to 0.72 by v3), and serve it through Ollama with a custom desktop chat app. It asks clarifying questions, then writes a structured, ready-to-paste prompt and names the tool to use it in."},
   {c:"#3a6ea5",t:"ITPS website",m:"Bilingual EN/AR company site",d:"Designed and shipped the site for a family IT business with branches in Saudi Arabia and Dubai, deployed on Cloudflare with tuned link previews.",u:"https://itps.ws",l:"itps.ws"},
   {c:"#ffd700",t:"AUS QuickServe",m:"1st place of 12 teams",d:"Full-stack food ordering site for campus (HTML, CSS, JS, Java, MySQL). I led the backend and database."},
   {c:"#00a4ef",t:"Offline summarizer",m:"Python CLI · local LLM",d:"Summarizes PDFs fully offline through Jan AI in under two minutes per document, so nothing leaves the machine.",u:"https://github.com/abdelrahman-ahmed565/Offline-AI",l:"code on GitHub"},
@@ -424,7 +425,8 @@ const crtText={
  about:['C:\\> type profile.txt','bsc computer science','aus · class of 2027','dean\'s list · sp 2026','','research -> product'],
  research:['C:\\> run research.bat','[ok] ubc · tracking','[ok] gnn branch','[ok] ot attention','[..] ascon paper','     in preparation'],
  projects:['C:\\> dir a:\\','MITHQAL   APP','PROMPTSM  LLM','ITPS      WEB','QSERVE    1ST','SUMMARIZE CLI','CLUBS     TEAM','PRODCONS  C'],
- venture:['C:\\> dir ventures','THANI     FOUNDER','RAQIB     CO-FOUNDER','TAGMEE3A  CO-FOUND','','build. ship. repeat.'],
+ venture:['C:\\> dir ventures','THANI     FOUNDER','RAQIB     CO-FOUND','ARCASA    CO-FOUND',
+ 'TAGMEE3A  CO-FOUND','','build. ship. repeat.'],
  skills:['C:\\> mem /skills','python   ########','pytorch  ######','java     ######','linux    #####','leading  ######'],
  cv:['C:\\> print cv.pdf','abdelrahman ahmed','education    [ok]','research     [ok]','ventures     [ok]','','1 page. ready.'],
  contact:['ATDT linkedin...','CONNECT 56000','','leave a message','after the beep.','','*beep*']
